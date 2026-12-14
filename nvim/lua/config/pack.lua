@@ -32,7 +32,6 @@ vim.pack.add({
   gh 'nvim-mini/mini.nvim',
   gh 'folke/which-key.nvim',
   gh 'lewis6991/gitsigns.nvim',
-  gh 'nvim-tree/nvim-web-devicons',
   gh 'MunifTanjim/nui.nvim',
   gh 'nvim-lua/plenary.nvim',
 
