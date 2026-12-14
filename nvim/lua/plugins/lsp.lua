@@ -92,45 +92,22 @@ local function on_attach(event)
   end
 end
 
-return {
-  {
-    'neovim/nvim-lspconfig',
-    event = { 'BufReadPre', 'BufNewFile' },
-    dependencies = {
-      'mason-org/mason.nvim',
-      'mason-org/mason-lspconfig.nvim',
-      'WhoIsSethDaniel/mason-tool-installer.nvim',
-      'saghen/blink.cmp', -- loaded first so LSP clients get its capabilities
-    },
-    config = function()
-      vim.api.nvim_create_autocmd('LspAttach', { group = vim.api.nvim_create_augroup('lsp-attach', { clear = true }), callback = on_attach })
+vim.api.nvim_create_autocmd('LspAttach', { group = vim.api.nvim_create_augroup('lsp-attach', { clear = true }), callback = on_attach })
 
-      -- Colori (Tailwind ecc.) via LSP: quadratino colorato invece dello sfondo sulla classe
-      vim.lsp.document_color.enable(true, nil, { style = '■' })
+-- Colori (Tailwind ecc.) via LSP: quadratino colorato invece dello sfondo sulla classe
+vim.lsp.document_color.enable(true, nil, { style = '■' })
 
-      for name, server in pairs(servers) do
-        vim.lsp.config(name, server)
-        vim.lsp.enable(name)
-      end
-    end,
-  },
+require('mason').setup {}
+-- Translates between nvim-lspconfig server names and mason package names
+require('mason-lspconfig').setup { automatic_enable = false }
 
-  { 'mason-org/mason.nvim', cmd = 'Mason', opts = {} },
+local ensure_installed = vim.tbl_keys(servers)
+vim.list_extend(ensure_installed, { 'prettier', 'eslint_d' })
+require('mason-tool-installer').setup { ensure_installed = ensure_installed }
 
-  -- Translates between nvim-lspconfig server names and mason package names
-  { 'mason-org/mason-lspconfig.nvim', lazy = true, opts = { automatic_enable = false } },
+for name, server in pairs(servers) do
+  vim.lsp.config(name, server)
+  vim.lsp.enable(name)
+end
 
-  {
-    'WhoIsSethDaniel/mason-tool-installer.nvim',
-    lazy = true,
-    config = function()
-      local ensure_installed = vim.tbl_keys(servers)
-      vim.list_extend(ensure_installed, { 'prettier', 'eslint_d' })
-      require('mason-tool-installer').setup { ensure_installed = ensure_installed }
-      -- The plugin only auto-runs on VimEnter, which has already happened when it is lazy-loaded
-      require('mason-tool-installer').run_on_start()
-    end,
-  },
-
-  { 'j-hui/fidget.nvim', event = 'LspAttach', opts = {} },
-}
+require('fidget').setup {}

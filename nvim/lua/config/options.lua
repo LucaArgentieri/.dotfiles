@@ -23,8 +23,17 @@ vim.opt.listchars = { tab = '» ', trail = '·', nbsp = '␣' }
 vim.o.inccommand = 'split'
 vim.o.cursorline = true
 vim.o.scrolloff = 10
+vim.o.scrolloffpad = 1 -- scrolloff rispettato anche a fine file
+vim.o.winborder = 'rounded'
 vim.o.confirm = true
 
 -- Niente scroll orizzontale: le righe lunghe vanno a capo sulle parole
 vim.o.wrap = true
 vim.o.linebreak = true
+
+-- Indentazione come prettier (2 spazi); .editorconfig la sovrascrive per progetto
+vim.o.expandtab = true
+vim.o.shiftwidth = 2
+vim.o.tabstop = 2
+vim.o.softtabstop = 2
+vim.o.smartindent = true
