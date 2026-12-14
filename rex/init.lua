@@ -7,6 +7,8 @@ amber.setup({
 		{
 			"DeepanshuMishraa/leaf",
 			main = "leaf",
+			-- Rex opens panes with a minimal PATH, so point at the binary installed by the build step
+			opts = { bin = { os.getenv("HOME") .. "/.local/bin/leaf" } },
 			build = [[LEAF_VERSION=$(awk -F'"' '/^version/ {print $2; exit}' Cargo.toml) sh site/public/install.sh]],
 		},
 	},

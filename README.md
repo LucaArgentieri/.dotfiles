@@ -12,8 +12,8 @@ My configs, used through symlinks from `~/.config`.
 ## Setup on a new machine
 
 ```sh
-git clone https://github.com/LucaArgentieri/.dotfiles.git ~/Desktop/Projects/.dotfiles
-cd ~/Desktop/Projects/.dotfiles
+git clone https://github.com/LucaArgentieri/.dotfiles.git ~/.dotfiles
+cd ~/.dotfiles
 mkdir -p ~/.config/ghostty ~/.config/rex
 
 ln -s "$PWD/ghostty/config.ghostty" ~/.config/ghostty/config.ghostty
