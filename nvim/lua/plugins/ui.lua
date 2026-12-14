@@ -76,6 +76,7 @@ require('mini.ai').setup {
 }
 require('mini.surround').setup()
 require('mini.pairs').setup() -- chiude automaticamente ( [ { ' " `
+require('mini.tabline').setup()
 
 local statusline = require 'mini.statusline'
 statusline.setup { use_icons = vim.g.have_nerd_font }

@@ -30,6 +30,7 @@ vim.pack.add({
   -- UI
   gh 'projekt0n/github-nvim-theme',
   gh 'nvim-mini/mini.nvim',
+  gh 'nvim-mini/mini.tabline',
   gh 'folke/which-key.nvim',
   gh 'lewis6991/gitsigns.nvim',
   gh 'MunifTanjim/nui.nvim',

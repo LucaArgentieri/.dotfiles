@@ -46,6 +46,10 @@
       "rev": "074335cd1d1877d67b4458c3b6a149bb606bfe75",
       "src": "https://github.com/nvim-mini/mini.nvim"
     },
+    "mini.tabline": {
+      "rev": "74c7b6cd22bef48686ec22ea36891ab66ab84d32",
+      "src": "https://github.com/nvim-mini/mini.tabline"
+    },
     "neo-tree.nvim": {
       "rev": "f3f3bf73414e400cf9fc13fda50f00404a8f8ab1",
       "src": "https://github.com/nvim-neo-tree/neo-tree.nvim",
