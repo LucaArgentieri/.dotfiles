@@ -9,8 +9,8 @@ vim.diagnostic.config {
   severity_sort = true,
   float = { border = 'rounded', source = 'if_many' },
   underline = { severity = { min = vim.diagnostic.severity.WARN } },
-  virtual_text = true,
-  virtual_lines = false,
+  virtual_text = { current_line = false },
+  virtual_lines = { current_line = true, overflow = 'wrap' },
   -- Auto open the float when jumping with `[d` and `]d`
   jump = {
     on_jump = function(_, bufnr) vim.diagnostic.open_float { bufnr = bufnr, scope = 'cursor', focus = false } end,
